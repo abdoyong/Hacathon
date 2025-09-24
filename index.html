@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوصلتي الأكاديمية - Academic Compass</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="university-emblem">🏛️</div>
+                    <div class="logo-text">
+                        <h1>بوصلتي الأكاديمية</h1>
+                        <p>Academic Compass</p>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" onclick="showPage('home')">الرئيسية</button>
+                    <button class="nav-btn" onclick="showPage('test')">اختبار الميول</button>
+                    <button class="nav-btn" onclick="showPage('majors')">التخصصات</button>
+                    <button class="nav-btn" onclick="showPage('chat')">الدردشة الذكية</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h2 class="hero-title">مرحباً بك في بوصلتك الأكاديمية</h2>
+                        <p class="hero-description">
+                            نظام ذكي لإرشادك في اختيار التخصص الجامعي المناسب بناءً على شخصيتك وميولك المهنية.
+                            اكتشف مستقبلك الأكاديمي والمهني مع اختبار علمي معتمد على نموذج RIASEC العالمي.
+                        </p>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="stat-number">97,231</div>
+                                <div class="stat-label">طالب مسجل</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">20</div>
+                                <div class="stat-label">كلية متخصصة</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">100+</div>
+                                <div class="stat-label">برنامج أكاديمي</div>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn btn--primary btn--lg" onclick="showPage('test')">
+                                🎯 ابدأ اختبار الميول المهني
+                            </button>
+                            <button class="btn btn--outline btn--lg" onclick="showPage('majors')">
+                                📚 استكشف التخصصات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="container">
+                    <h3 class="section-title">مميزات النظام</h3>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🔬</div>
+                            <h4>اختبار علمي معتمد</h4>
+                            <p>مبني على نموذج RIASEC المعترف به دولياً لتحديد الميول المهنية</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h4>تحليل مفصل</h4>
+                            <p>رسوم بيانية تفاعلية وتحليل شامل لشخصيتك المهنية</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💼</div>
+                            <h4>معلومات سوق العمل</h4>
+                            <p>رواتب متوقعة ومستوى الطلب لكل تخصص في السوق السعودي</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🤖</div>
+                            <h4>مساعد ذكي</h4>
+                            <p>دردشة تفاعلية للإجابة على استفساراتك الأكاديمية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Page -->
+        <section id="test" class="page">
+            <div class="container">
+                <div class="test-container">
+                    <div class="test-header">
+                        <h2>اختبار الميول المهني</h2>
+                        <p>أجب على الأسئلة التالية بصراحة لتحديد شخصيتك المهنية</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+                        <div class="question-counter">
+                            السؤال <span id="currentQuestion">1</span> من <span id="totalQuestions">20</span>
+                        </div>
+                    </div>
+
+                    <div class="question-container" id="questionContainer">
+                        <!-- Questions will be dynamically loaded here -->
+                    </div>
+
+                    <div class="test-actions">
+                        <button class="btn btn--secondary" id="prevBtn" onclick="previousQuestion()" disabled>
+                            السابق
+                        </button>
+                        <button class="btn btn--primary" id="nextBtn" onclick="nextQuestion()">
+                            التالي
+                        </button>
+                        <button class="btn btn--primary hidden" id="finishBtn" onclick="finishTest()">
+                            إنهاء الاختبار
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Page -->
+        <section id="results" class="page">
+            <div class="container">
+                <div class="results-container">
+                    <div class="results-header">
+                        <h2>نتائج اختبار الميول المهني</h2>
+                        <p>تحليل شخصيتك المهنية وتوصيات مخصصة</p>
+                    </div>
+
+                    <div class="results-content">
+                        <div class="chart-section">
+                            <h3>رسم بياني لشخصيتك المهنية</h3>
+                            <div class="chart-container" style="position: relative; height: 400px;">
+                                <canvas id="riasecChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="personality-type">
+                            <h3>نمط شخصيتك الأساسي</h3>
+                            <div class="personality-card" id="personalityCard">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+
+                        <div class="recommendations">
+                            <h3>التخصصات المقترحة لك</h3>
+                            <div class="recommendations-grid" id="recommendationsGrid">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Majors Page -->
+        <section id="majors" class="page">
+            <div class="container">
+                <div class="majors-header">
+                    <h2>التخصصات الجامعية</h2>
+                    <p>استكشف جميع التخصصات المتاحة في جامعة الملك عبدالعزيز</p>
+                </div>
+
+                <div class="filter-section">
+                    <div class="search-box">
+                        <input type="text" placeholder="ابحث عن تخصص..." class="form-control" id="majorSearch">
+                    </div>
+                    <div class="filters">
+                        <select class="form-control" id="collegeFilter">
+                            <option value="">جميع الكليات</option>
+                            <option value="engineering">كلية الهندسة</option>
+                            <option value="computing">كلية الحاسبات وتقنية المعلومات</option>
+                            <option value="business">كلية الاقتصاد والإدارة</option>
+                            <option value="medicine">كلية الطب</option>
+                            <option value="sciences">كلية العلوم</option>
+                        </select>
+                        <select class="form-control" id="demandFilter">
+                            <option value="">جميع مستويات الطلب</option>
+                            <option value="عالية جداً">عالية جداً</option>
+                            <option value="عالية">عالية</option>
+                            <option value="متوسطة">متوسطة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="majors-grid" id="majorsGrid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Page -->
+        <section id="chat" class="page">
+            <div class="container">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2>🤖 المساعد الذكي</h2>
+                        <p>اسأل عن أي معلومة تحتاجها حول التخصصات والمسار الأكاديمي</p>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                مرحباً! أنا مساعدك الذكي في بوصلتي الأكاديمية. كيف يمكنني مساعدتك اليوم؟
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input">
+                        <input type="text" placeholder="اكتب رسالتك هنا..." class="form-control" id="chatInput">
+                        <button class="btn btn--primary" onclick="sendMessage()">إرسال</button>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button class="quick-btn" onclick="askQuestion('about')">ما هو هذا النظام؟</button>
+                        <button class="quick-btn" onclick="askQuestion('test')">كيف يعمل الاختبار؟</button>
+                        <button class="quick-btn" onclick="askQuestion('majors')">أخبرني عن التخصصات</button>
+                        <button class="quick-btn" onclick="askQuestion('results')">كيف أفهم النتائج؟</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>بوصلتي الأكاديمية</h4>
+                    <p>نظام ذكي لإرشاد الطلاب في اختيار التخصص الجامعي المناسب</p>
+                </div>
+                <div class="footer-section">
+                    <h4>جامعة الملك عبدالعزيز</h4>
+                    <p>مبادرة تقنية متطورة لخدمة الطلاب والمجتمع</p>
+                </div>
+                <div class="footer-section">
+                    <h4>تم التطوير لمسابقة</h4>
+                    <p>GovJam 2025</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 جامعة الملك عبدالعزيز. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
